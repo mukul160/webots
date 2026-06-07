@@ -1,0 +1,182 @@
+#VRML_SIM R2025a utf8
+  
+  PROTO FourWheelsRobot [
+    field SFVec3f    translation  0 0 0
+    field SFRotation rotation     0 0 1 0
+    field SFFloat    bodyMass     1
+  ]
+  {
+    Robot {
+        translation IS translation
+        rotation IS rotation
+        children [
+            DistanceSensor {
+            translation 0.105 -0.02 0
+            rotation 0 0 1 -0.3
+            children [
+                Shape {
+                appearance PBRAppearance {
+                    baseColor 0 0 1
+                    metalness 0
+                }
+                geometry Box {
+                    size 0.01 0.01 0.01
+                }
+                }
+            ]
+            name "ds_right"
+            }
+            DistanceSensor {
+            translation 0.105 0.02 0
+            rotation 0 0 1 0.3
+            children [
+                Shape {
+                appearance PBRAppearance {
+                    baseColor 0 0 1
+                    metalness 0
+                }
+                geometry Box {
+                    size 0.01 0.01 0.01
+                }
+                }
+            ]
+            name "ds_left"
+            }
+            HingeJoint {
+            jointParameters HingeJointParameters {
+                axis 0 1 0
+                anchor -0.05 -0.06 0
+            }
+            device [
+                RotationalMotor {
+                name "wheel4"
+                }
+            ]
+            endPoint Solid {
+                translation -0.05 -0.06 0
+                rotation -1 0 0 1.5708
+                children [
+                DEF WHEEL Shape {
+                    appearance PBRAppearance {
+                    baseColor 0 1 0
+                    metalness 0
+                    }
+                    geometry Cylinder {
+                    height 0.02
+                    radius 0.04
+                    }
+                }
+                ]
+                name "solid(3)"
+            }
+            }
+            HingeJoint {
+            jointParameters HingeJointParameters {
+                axis 0 1 0
+                anchor -0.05 0.06 0
+            }
+            device [
+                RotationalMotor {
+                name "wheel3"
+                }
+            ]
+            endPoint Solid {
+                translation -0.05 0.06 0
+                rotation 1 -2.0411164475726834e-15 7.065403087751596e-16 1.5707999999999913
+                children [
+                DEF WHEEL Shape {
+                    appearance PBRAppearance {
+                    baseColor 0 1 0
+                    metalness 0
+                    }
+                    geometry Cylinder {
+                    height 0.02
+                    radius 0.04
+                    }
+                }
+                ]
+                name "solid(2)"
+                boundingObject USE WHEEL
+                physics Physics {
+                }
+            }
+            }
+            HingeJoint {
+            jointParameters HingeJointParameters {
+                axis 0 1 0
+                anchor 0.05 -0.06 0
+            }
+            device [
+                DEF wheel2 RotationalMotor {
+                name "wheel2"
+                }
+            ]
+            endPoint Solid {
+                translation 0.05 -0.06 0
+                rotation -1 -6.280358300223639e-16 9.420537450335458e-16 1.5707999999999913
+                children [
+                DEF WHEEL Shape {
+                    appearance PBRAppearance {
+                    baseColor 0 1 0
+                    metalness 0
+                    }
+                    geometry Cylinder {
+                    height 0.02
+                    radius 0.04
+                    }
+                }
+                ]
+                name "solid(1)"
+                boundingObject USE WHEEL
+                physics Physics {
+                }
+            }
+            }
+            HingeJoint {
+            jointParameters HingeJointParameters {
+                axis 0 1 0
+                anchor 0.05 0.06 0
+            }
+            device [
+                RotationalMotor {
+                name "wheel1"
+                }
+            ]
+            endPoint Solid {
+                translation 0.05 0.06 0
+                rotation 1 -1.962611968819885e-15 7.850447875279539e-17 1.5707999999999942
+                children [
+                DEF WHEEL Shape {
+                    appearance PBRAppearance {
+                    baseColor 0 1 0
+                    metalness 0
+                    }
+                    geometry Cylinder {
+                    height 0.02
+                    radius 0.04
+                    }
+                }
+                ]
+                boundingObject USE WHEEL
+                physics Physics {
+                }
+            }
+            }
+            DEF BODY Shape {
+            appearance PBRAppearance {
+                baseColor 1 0 0
+                metalness 0
+            }
+            geometry Box {
+                size 0.2 0.1 0.05
+            }
+            }
+        ]
+        boundingObject USE BODY
+        physics Physics {
+                density -1
+                mass IS bodyMass
+        }
+        controller "4_wheel_bot"
+        }
+    }
